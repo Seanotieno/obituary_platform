@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Browse Obituaries | Obituary Platform{% endblock %}
+{% block meta_description %}Browse recent obituaries submitted to the Obituary Platform.{% endblock %}
+
+{% block content %}
+<h1>Recent Obituaries</h1>
+
+{% if obituaries %}
+<table class="obituary-table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Born</th>
+            <th>Died</th>
+            <th>Submitted By</th>
+            <th>Date Submitted</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for o in obituaries %}
+        <tr>
+            <td><a href="{{ url_for('view_obituaries.obituary_detail', slug=o.slug) }}">{{ o.name }}</a></td>
+            <td>{{ o.date_of_birth }}</td>
+            <td>{{ o.date_of_death }}</td>
+            <td>{{ o.author }}</td>
+            <td>{{ o.submission_date }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<!-- Pagination controls (Task 5, step 6) -->
+<div class="pagination">
+    {% if page > 1 %}
+        <a href="{{ url_for('view_obituaries.view_obituaries', page=page-1) }}">&laquo; Previous</a>
+    {% endif %}
+    <span>Page {{ page }} of {{ total_pages }}</span>
+    {% if page < total_pages %}
+        <a href="{{ url_for('view_obituaries.view_obituaries', page=page+1) }}">Next &raquo;</a>
+    {% endif %}
+</div>
+
+{% else %}
+    <p>No obituaries have been submitted yet. <a href="{{ url_for('submit_obituary.submit_obituary') }}">Be the first to submit one.</a></p>
+{% endif %}
+{% endblock %}

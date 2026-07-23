@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}{{ meta_title }}{% endblock %}
+{% block meta_description %}{{ meta_description }}{% endblock %}
+{% block meta_keywords %}{{ obituary.name }}, obituary, memorial, in memory of {{ obituary.name }}{% endblock %}
+
+{% block canonical %}
+<link rel="canonical" href="{{ canonical_url }}">
+{% endblock %}
+
+{% block og_tags %}
+<meta property="og:title" content="{{ meta_title }}">
+<meta property="og:description" content="{{ meta_description }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:type" content="profile">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ meta_title }}">
+<meta name="twitter:description" content="{{ meta_description }}">
+{% endblock %}
+
+{% block content %}
+<!-- Task 6, step 2: structured data (schema.org) so search engines understand
+     this page is a person/obituary, not just generic text. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "{{ obituary.name }}",
+  "birthDate": "{{ obituary.date_of_birth }}",
+  "deathDate": "{{ obituary.date_of_death }}",
+  "description": "{{ meta_description }}"
+}
+</script>
+
+<article class="obituary-detail">
+    <h1>{{ obituary.name }}</h1>
+    <p class="obituary-dates">{{ obituary.date_of_birth }} &mdash; {{ obituary.date_of_death }}</p>
+
+    <div class="obituary-content">
+        {% for paragraph in obituary.content.split('\n') %}
+            {% if paragraph.strip() %}<p>{{ paragraph }}</p>{% endif %}
+        {% endfor %}
+    </div>
+
+    <p class="obituary-author">Submitted by {{ obituary.author }} on {{ obituary.submission_date }}</p>
+
+    <!-- Task 6, step 4: social sharing buttons -->
+    <div class="share-buttons">
+        <span>Share:</span>
+        <a target="_blank" rel="noopener"
+           href="https://www.facebook.com/sharer/sharer.php?u={{ canonical_url | urlencode }}">Facebook</a>
+        <a target="_blank" rel="noopener"
+           href="https://twitter.com/intent/tweet?url={{ canonical_url | urlencode }}&text={{ meta_title | urlencode }}">X / Twitter</a>
+        <a target="_blank" rel="noopener"
+           href="https://api.whatsapp.com/send?text={{ (meta_title ~ ' ' ~ canonical_url) | urlencode }}">WhatsApp</a>
+    </div>
+</article>
+{% endblock %}

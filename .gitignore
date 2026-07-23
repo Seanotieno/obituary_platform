@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+obituary_platform.db
+.venv/
+venv/

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Task 6: default SEO tags. Child templates override title/description
+         via blocks when they have obituary-specific content. -->
+    <title>{% block title %}Obituary Platform{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Submit, browse, and remember loved ones through obituaries.{% endblock %}">
+    <meta name="keywords" content="{% block meta_keywords %}obituary, obituaries, memorial, tribute, death notice{% endblock %}">
+    {% block canonical %}{% endblock %}
+
+    <!-- Open Graph defaults (overridden per-obituary on the detail page) -->
+    <meta property="og:site_name" content="Obituary Platform">
+    <meta property="og:type" content="website">
+    {% block og_tags %}{% endblock %}
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="{{ url_for('view_obituaries.view_obituaries') }}">Obituary Platform</a>
+        <nav>
+            <a href="{{ url_for('view_obituaries.view_obituaries') }}">Browse Obituaries</a>
+            <a href="{{ url_for('submit_obituary.submit_obituary') }}">Submit an Obituary</a>
+        </nav>
+    </header>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for message in messages %}
+                    <p class="flash">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Obituary Platform &mdash; CAT3 Web Development II Project</p>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

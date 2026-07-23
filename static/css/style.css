@@ -1,0 +1,198 @@
+/* style.css - Task 3 & 5: styling for the form and the obituary table */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background-color: #f4f2ef;
+    color: #2b2b2b;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.site-header {
+    background-color: #2c3e50;
+    color: #fff;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.site-header .logo {
+    color: #fff;
+    font-weight: bold;
+    font-size: 1.3rem;
+    text-decoration: none;
+}
+
+.site-header nav a {
+    color: #dcdcdc;
+    text-decoration: none;
+    margin-left: 1.5rem;
+}
+
+.site-header nav a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+main {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+h1 {
+    border-bottom: 2px solid #2c3e50;
+    padding-bottom: 0.5rem;
+}
+
+/* --- Form --- */
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 0.3rem;
+}
+
+input[type="text"],
+input[type="date"],
+textarea {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button[type="submit"] {
+    background-color: #2c3e50;
+    color: #fff;
+    border: none;
+    padding: 0.7rem 1.5rem;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+button[type="submit"]:hover {
+    background-color: #1a252f;
+}
+
+.field-error {
+    color: #b3261e;
+    font-size: 0.85rem;
+    display: block;
+    min-height: 1.1em;
+}
+
+.form-errors {
+    background-color: #fdecea;
+    border: 1px solid #b3261e;
+    color: #b3261e;
+    padding: 0.8rem 1.2rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+.flash-messages .flash {
+    background-color: #e6f4ea;
+    border: 1px solid #2e7d32;
+    color: #2e7d32;
+    padding: 0.7rem 1.2rem;
+    border-radius: 4px;
+    max-width: 800px;
+    margin: 1rem auto 0;
+}
+
+/* --- Table (view_obituaries) --- */
+.obituary-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+.obituary-table th,
+.obituary-table td {
+    text-align: left;
+    padding: 0.6rem 0.8rem;
+    border-bottom: 1px solid #ddd;
+}
+
+.obituary-table th {
+    background-color: #2c3e50;
+    color: #fff;
+}
+
+.obituary-table tr:nth-child(even) {
+    background-color: #ececec;
+}
+
+.obituary-table a {
+    color: #2c3e50;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.obituary-table a:hover {
+    text-decoration: underline;
+}
+
+.pagination {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.pagination a {
+    color: #2c3e50;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* --- Obituary detail page --- */
+.obituary-dates {
+    color: #666;
+    font-style: italic;
+}
+
+.obituary-content p {
+    margin: 0.8rem 0;
+}
+
+.obituary-author {
+    margin-top: 1.5rem;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.share-buttons {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #ddd;
+}
+
+.share-buttons a {
+    margin-right: 1rem;
+    color: #2c3e50;
+}
+
+/* --- Footer --- */
+.site-footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: #888;
+    font-size: 0.85rem;
+}
